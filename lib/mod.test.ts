@@ -1,22 +1,22 @@
-import { assertEquals, assertInstanceOf, assertRejects } from '@std/assert';
-
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
 import * as lib from './mod.ts';
 
 const someError = new Error('test error');
 
-Deno.test('exports', () => {
-	assertInstanceOf(lib.retry, Function);
-	assertInstanceOf(lib.lretry, Function);
+test('exports', () => {
+	assert.ok(lib.retry instanceof Function);
+	assert.ok(lib.lretry instanceof Function);
 });
 
-Deno.test('nothing failed, dont retry', async () => {
+test('nothing failed, dont retry', async () => {
 	let fn = lib.retry((a: number) => a);
-	assertEquals(await fn(1), 1);
+	assert.deepEqual(await fn(1), 1);
 });
 
 for (let testFn of [lib.retry, lib.lretry]) {
-	Deno.test(testFn.name, async (t) => {
-		await t.step('retries', async () => {
+	test(testFn.name, async (t) => {
+		await t.test('retries', async () => {
 			let i = 0;
 
 			let fn = testFn(
@@ -27,11 +27,11 @@ for (let testFn of [lib.retry, lib.lretry]) {
 				{ attempts: 3, delay: 0 },
 			);
 
-			assertEquals(await fn(1), 1);
-			assertEquals(i, 3);
+			assert.deepEqual(await fn(1), 1);
+			assert.deepEqual(i, 3);
 		});
 
-		await t.step('surface an error', async () => {
+		await t.test('surface an error', async () => {
 			let i = 0;
 			let fn = testFn(
 				() => {
@@ -41,11 +41,11 @@ for (let testFn of [lib.retry, lib.lretry]) {
 				{ delay: 0, attempts: 1 },
 			);
 
-			await assertRejects(() => fn());
-			assertEquals(i, 1);
+			await assert.rejects(() => fn());
+			assert.deepEqual(i, 1);
 		});
 
-		await t.step('should only retry up to max', async () => {
+		await t.test('should only retry up to max', async () => {
 			let i = 0;
 			let fn = testFn(
 				() => {
@@ -55,8 +55,8 @@ for (let testFn of [lib.retry, lib.lretry]) {
 				{ attempts: 3, delay: 0 },
 			);
 
-			await assertRejects(() => fn());
-			assertEquals(i, 3);
+			await assert.rejects(() => fn());
+			assert.deepEqual(i, 3);
 		});
 	});
 }

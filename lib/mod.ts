@@ -32,7 +32,8 @@ export function retry<Fn extends (...args: any[]) => any>(
 	let { attempts = 3, delay = 100 } = opts;
 
 	return async function run(...args: Parameters<Fn>) {
-		let c = 0, m = 0;
+		let c = 0,
+			m = 0;
 
 		while (1) {
 			try {
@@ -71,7 +72,8 @@ export function lretry<Fn extends (...args: any[]) => any>(
 	let { attempts = 3, delay = 100 } = opts;
 
 	return async function run(...args: Parameters<Fn>) {
-		let c = 0, m = 0;
+		let c = 0,
+			m = 0;
 
 		while (1) {
 			try {

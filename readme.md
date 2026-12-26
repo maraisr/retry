@@ -24,8 +24,9 @@ This is free to use software, but if you do like it, consider supporting me ❤�
 
 ## ⚙️ Install
 
-- **npm** — available as [`rtri`](https://www.npmjs.com/package/rtri)
-- **JSR** — available as [`@mr/retry`](https://jsr.io/@mr/retry)
+```sh
+npm add rtri
+```
 
 ## 🚀 Usage
 
